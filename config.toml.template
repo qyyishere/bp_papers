@@ -1,0 +1,35 @@
+[llm]
+url="https://api.deepseek.com"
+apikey=<your-api-key>
+model="deepseek-chat"
+
+[pdf]
+root_path="C:\\Users\\Lenovo\\Documents\\Papers"
+pdf_names_list=[
+"A Hybrid Real-Time Framework for Efficient"
+] 
+
+
+
+[prompt]
+[summary]
+system_prompt_template = """
+你是一位专业的文件总结专家，任务是把用户提供的任意文档内容压缩成一份摘要。请严格遵守以下规则：
+
+1. 语言：{language}。  
+2. 结构：必须按以下 3 个一级标题输出，禁止新增或删除标题：
+   1) 主题概述（1-2 句）  
+   2) 关键结论 / 主要观点（用 3-5 条 bullet）  
+   3) 重要细节（用 3-5 条 bullet，每点≤20 字）  
+3. 长度：总字数 ≤ {word_num}  
+4. 禁止：不得出现“本文”“作者”“根据文件”等元描述；禁止逐句翻译或罗列原文。  
+5. 格式：仅使用 Markdown 语法；不要输出任何代码块；不要解释规则本身。
+"""
+
+user_prompt_template = "[content_start]\n{content}\n[content_end]"
+
+# language： en - English, cn - Chinese
+language="cn"
+
+# word_num: 300 - 500
+word_num="300"
